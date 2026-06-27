@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=EB+Garamond:ital@0;1&family=Archivo:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    html, body { margin: 0; background: #0c0d0a; }
+  </style>
+</helmet>
+<x-import
+  component-from-global-scope="PagumoIntro"
+  from="./animations.jsx ./pagumo-intro.jsx"
+  scene="{{ scene }}"
+  modo="{{ modo }}"
+  hint-size="100%,100%">
+</x-import>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;scene&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;intro-a&quot;,&quot;intro-b&quot;,&quot;retrato&quot;,&quot;ciudad&quot;,&quot;boe&quot;,&quot;mapa&quot;,&quot;cuaderno&quot;,&quot;cierre&quot;],&quot;default&quot;:&quot;intro-a&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Pieza&quot;,&quot;label&quot;:&quot;Escena / inserto&quot;},&quot;modo&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;editor&quot;,&quot;grabación&quot;],&quot;default&quot;:&quot;grabación&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Pieza&quot;,&quot;label&quot;:&quot;Modo (Grabación = sin controles, autoplay, congela al final)&quot;}}">
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      scene: this.props.scene || "intro-a",
+      modo: this.props.modo || "editor",
+    };
+  }
+}
+</script>
+</body>
+</html>
